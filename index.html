@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAYSAL İNŞAAT| Premium Mimari ve İnşaat</title>
+  <meta name="description" content="NOVA YAPI, zamansız mimari anlayışla şehirleri dönüştüren premium yapı çözümleri sunar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111318;
+      --bg-soft: #16191f;
+      --surface: #171717;
+      --surface-2: #202020;
+      --text: #ffffff;
+      --text-muted: #cbd5e1;
+      --accent: #2b8fd4;
+      --accent-soft: #1a7abf;
+      --line: #2a2a2a;
+      --container: min(1200px, 92vw);
+      --radius: 14px;
+      --transition: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-accent: 0 0 28px rgba(249, 115, 22, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(43, 143, 212, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 0%, rgba(26, 122, 191, 0.1), transparent 30%),
+        linear-gradient(160deg, var(--bg) 0%, var(--bg-soft) 100%);
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 104px 0;
+    }
+
+    .kicker {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-size: 0.72rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .title-xl,
+    .title-lg {
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .title-xl {
+      font-size: clamp(2.2rem, 7.3vw, 5.3rem);
+      margin-bottom: 22px;
+      max-width: 14ch;
+    }
+
+    .title-lg {
+      font-size: clamp(1.8rem, 4.4vw, 3.1rem);
+      margin-bottom: 16px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      max-width: 62ch;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 780ms ease, transform 780ms ease;
+    }
+
+    .fade.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid transparent;
+      background: rgba(15, 15, 15, 0.74);
+      backdrop-filter: blur(10px);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .navbar-wrap.scrolled {
+      border-color: var(--line);
+      background: rgba(15, 15, 15, 0.9);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-size: 1rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .menu {
+      list-style: none;
+      display: none;
+      align-items: center;
+      gap: 30px;
+      font-size: 0.94rem;
+    }
+
+    .menu a {
+      color: #e5e7eb;
+      transition: color var(--transition);
+    }
+
+    .menu a:hover {
+      color: var(--accent);
+    }
+
+    .burger {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #313131;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 17px;
+      height: 2px;
+      background: #f8fafc;
+      position: relative;
+    }
+
+    .burger span::before,
+    .burger span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 17px;
+      height: 2px;
+      background: #f8fafc;
+    }
+
+    .burger span::before {
+      top: -6px;
+    }
+
+    .burger span::after {
+      bottom: -6px;
+    }
+
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition);
+      border-top: 1px solid transparent;
+    }
+
+    .mobile-menu.open {
+      max-height: 260px;
+      border-top-color: var(--line);
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 12px 0 16px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mobile-menu a {
+      display: inline-block;
+      padding: 8px 0;
+      color: #e5e7eb;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 84px 0 88px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: 40px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.24), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-media {
+      border-radius: 20px;
+      min-height: 380px;
+      overflow: hidden;
+      border: 1px solid #262626;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.6)),
+        url("Images/MİROVA3.jpg") center/cover no-repeat; 
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      color: #111;
+      background: var(--accent);
+      box-shadow: 0 0 0 rgba(249, 115, 22, 0);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .services-grid,
+    .projects-grid,
+    .timeline,
+    .testimonials-grid,
+    .footer-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .service-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: rgba(249, 115, 22, 0.58);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(249, 115, 22, 0.12);
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .about {
+      background: rgba(0, 0, 0, 0.17);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 380px;
+      border-radius: 20px;
+      border: 1px solid #2b2b2b;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.66)),
+        url("Images/IMG_0804.jpg") center/cover no-repeat;
+    }
+
+    .highlight {
+      color: var(--accent);
+    }
+
+    .project {
+      position: relative;
+      min-height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      background: #181818;
+    }
+
+    .project img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 800ms ease;
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 26px 18px 18px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.88));
+      color: #f8fafc;
+      transform: translateY(8px);
+      transition: transform var(--transition);
+    }
+
+    .project:hover img {
+      transform: scale(1.08);
+    }
+
+    .project:hover .project-overlay {
+      transform: translateY(0);
+    }
+
+    .project small {
+      color: #cbd5e1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+    }
+
+    .process {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .timeline-item {
+      border-left: 2px solid #323232;
+      padding: 0 0 0 18px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: -7px;
+      top: 6px;
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.46);
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 6px;
+    }
+
+    .quote {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .quote p {
+      color: #f3f4f6;
+      margin-bottom: 10px;
+    }
+
+    .quote span {
+      color: #a3a3a3;
+      font-size: 0.9rem;
+    }
+
+    .cta-box {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.2), transparent 30%),
+        #111111;
+      border: 1px solid #2c2c2c;
+      border-radius: 24px;
+      padding: 54px 24px;
+      text-align: center;
+    }
+
+    .contact-form {
+      background: #121212;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      color: #d1d5db;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid #2f2f2f;
+      border-radius: 10px;
+      color: #f8fafc;
+      padding: 12px 13px;
+      font: inherit;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .error {
+      display: none;
+      color: #fca5a5;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .input-error {
+      border-color: #fb7185;
+    }
+
+    .success {
+      display: none;
+      margin-top: 12px;
+      color: #fdba74;
+      font-size: 0.88rem;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 84px;
+      border-top: 1px solid var(--line);
+      background: #0e0e0e;
+      padding: 48px 0 22px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      margin-top: 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+
+    @media (min-width: 740px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonials-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .menu {
+        display: flex;
+      }
+
+      .burger,
+      .mobile-menu {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .timeline {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar-wrap" id="navbarWrap">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#ana-sayfa" class="logo">
+        <img src="images/logo.png.PNG" alt="Baysal İnşaat Logo" style="height: 60px; width: auto; filter: brightness(1.3) contrast(1.1);" />
+        </a>
+        <ul class="menu">
+          <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+        <button class="burger" id="burgerBtn" aria-label="Mobil menü" aria-expanded="false">
+          <span></span>
+        </button>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="ana-sayfa">
+      <div class="container hero-grid">
+        <div class="fade">
+          <span class="kicker">Premium İnşaat ve Mimari</span>
+          <h1 class="title-xl">Şehirleri dönüştüren, zamansız mimariyi hayata geçiren yapı çözümleri.</h1>
+          <p class="muted">
+            BAYSAL İNŞAAT; planlamadan teslime kadar tüm süreci tek bir uzman ekip altında yönetir, estetik yaklaşımı teknik
+            hassasiyetle birleştirerek yüksek standartta projeler üretir.
+          </p>
+          <br />
+          <a href="#projeler" class="btn btn-primary">Projelerimizi İncele</a>
+        </div>
+        <div class="hero-media fade" aria-label="Premium mimari proje görseli"></div>
+      </div>
+    </section>
+
+    <section class="section" id="hizmetler">
+      <div class="container">
+        <div class="fade">
+          <span class="kicker">Hizmetler</span>
+          <h2 class="title-lg">Uzmanlık Alanlarımız</h2>
+          <p class="muted">Her projede kalite, sürdürülebilirlik ve zamanında teslim prensibini esas alıyoruz.</p>
+        </div>
+        <br />
+        <div class="services-grid">
+          <article class="service-card fade">
+            <div class="service-icon">01</div>
+            <h3>Konut İnşaatı</h3>
+            <p class="muted">Yaşam kalitesini yükselten modern konut projeleri geliştiriyoruz.</p>
+          </article>
+          <article class="service-card fade">
+            <div class="service-icon">02</div>
+            <h3>Ticari Yapılar</h3>
+            <p class="muted">İşlevsel ve güçlü kimlik taşıyan ticari kompleksler inşa ediyoruz.</p>
+          </article>
+          <article class="service-card fade">
+            <div class="service-icon">03</div>
+            <h3>Renovasyon</h3>
+            <p class="muted">Mevcut yapıları çağdaş standartlara uygun şekilde dönüştürüyoruz.</p>
+          </article>
+          <article class="service-card fade">
+            <div class="service-icon">04</div>
+            <h3>İç Mimarlık</h3>
+            <p class="muted">Mekanın karakterini öne çıkaran yalın ve etkili iç mekan çözümleri sunuyoruz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="hakkimizda">
+      <div class="container about-grid">
+        <div class="about-image fade" aria-label="Şantiye ve mimari süreç görseli"></div>
+        <div class="fade">
+          <span class="kicker">Hakkımızda</span>
+          <h2 class="title-lg">Mühendislik disiplini ile <span class="highlight">zamansız tasarım</span> anlayışı.</h2>
+          <p class="muted">
+            BAYSAL İNŞAAT, 2010 yılında kurulmuş olup günümüze kadar 30 adet inşaat projesini başarıyla hayata geçirmiştir. Disiplinli çalışma anlayışı, teknik doğruluk ve estetik dengeyi esas alan yaklaşımıyla sektöründe güven veren bir marka olmuştur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projeler">
+      <div class="container">
+        <div class="fade">
+          <span class="kicker">Projeler</span>
+          <h2 class="title-lg">Seçili Referanslar</h2>
+        </div>
+        <br />
+        <div class="projects-grid">
+          <article class="project fade">
+            <img src="Images/MİROVALİFE2.PNG" alt="MİROVA LİFE Projesi" />
+            <div class="project-overlay">
+              <h3>MİROVA LİFE </h3>
+              <small>2026</small>
+            </div>
+          </article>
+          <article class="project fade">
+            <img src="Images/BAYSALCADDE.jpg" alt="BAYSAL CADDE Projesi" />
+            <div class="project-overlay">
+              <h3>BAYSAL CADDE </h3>
+              <small>2025</small>
+            </div>
+          </article>
+          <article class="project fade">
+            <img src="Images/BYLİFECİTY1.jpg" alt="ByLifeCity Projesi" />
+            <div class="project-overlay">
+              <h3>BY LİFE CİTY 1 </h3>
+              <small>2016</small>
+            </div>
+          </article>
+          <article class="project fade">
+            <img src="Images/BYLİFECİTY2.jpg" alt="ByLifeCity2 Projesi" />
+            <div class="project-overlay">
+              <h3>BY LİFE CİTY 2</h3>
+              <small>2018</small>
+            </div>
+          </article>
+          <article class="project fade">
+            <img src="Images/IMGKARTAL.jpeg" alt="BAYSALDRAGOS Projesi" />
+            <div class="project-overlay">
+              <h3>BAYSAL DRAGOS</h3>
+              <small>2020</small>
+            </div>
+          </article>
+          <article class="project fade">
+            <img src="Images/BAYSALPERON.jpeg" alt="BAYSALPERON Projesi" />
+            <div class="project-overlay">
+              <h3>BAYSAL PERON</h3>
+              <small>2025</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="container">
+        <div class="fade">
+          <span class="kicker">Süreç</span>
+          <h2 class="title-lg">Proje Akışımız</h2>
+        </div>
+        <br />
+        <div class="timeline">
+          <article class="timeline-item fade">
+            <h3><span class="highlight">01.</span> Planlama</h3>
+            <p class="muted">İhtiyaç analizi, fizibilite ve net bütçe kurgusu oluşturulur.</p>
+          </article>
+          <article class="timeline-item fade">
+            <h3><span class="highlight">02.</span> Tasarım</h3>
+            <p class="muted">Mimari konsept, mühendislik detaylarıyla entegre edilir.</p>
+          </article>
+          <article class="timeline-item fade">
+            <h3><span class="highlight">03.</span> İnşaat</h3>
+            <p class="muted">Saha uygulamaları kalite kontrol ve iş güvenliğiyle yürütülür.</p>
+          </article>
+          <article class="timeline-item fade">
+            <h3><span class="highlight">04.</span> Teslim</h3>
+            <p class="muted">Proje eksiksiz teslim edilir, sürdürülebilir destek sağlanır.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="fade">
+          <span class="kicker">Müşteri Yorumları</span>
+          <h2 class="title-lg">Bize Güvenen Kurumlar</h2>
+        </div>
+        <br />
+        <div class="testimonials-grid">
+          <article class="quote fade">
+            <p>"Proje teslim disiplini ve detay kalitesi beklentimizin üzerindeydi. Ekip yönetimi çok profesyoneldi."</p>
+            <span>Fırat Baysal, Genel Müdür</span>
+          </article>
+          <article class="quote fade">
+            <p>"Tasarım yaklaşımı ile uygulama kalitesini aynı çizgide sürdürmeleri, yatırım kararımızı doğru kıldı."</p>
+            <span>Furkan Çelenk, Yatırım Direktörü</span>
+          </article>
+          <article class="quote fade">
+            <p>"Süreç boyunca şeffaf iletişim ve teknik doğrulukla çalıştılar. Sonuç son derece güçlü."</p>
+            <span>Metecan Yıldırım, Proje Koordinatörü</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box fade">
+          <h2 class="title-lg">Projenizi Birlikte Başlatalım</h2>
+          <p class="muted">Mimari vizyonunuzu teknik mükemmeliyetle buluşturmak için buradayız.</p>
+          <br />
+          <a href="#iletisim" class="btn btn-primary">Hemen İletişime Geç</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="iletisim">
+      <div class="container contact-grid">
+        <div class="fade">
+          <span class="kicker">İletişim</span>
+          <h2 class="title-lg">Yeni nesil yapılar için bize ulaşın.</h2>
+          <div class="contact-info">
+            <p><strong>Adres:</strong> Akşemsettin Mahallesi Manyas Sokak No:6 Sultanbeyli / İstanbul</p>
+            <p><strong>Telefon:</strong> +90 532 669 7713</p>
+            <p><strong>E-posta:</strong> baysalbuild@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-form fade">
+  <div class="field">
+    <label for="name">Ad Soyad</label>
+    <input id="name" name="name" type="text" placeholder="Adınızı girin" />
+    <small class="error">Lütfen ad soyad bilgisini girin.</small>
+  </div>
+  <div class="field">
+    <label for="phone">Telefon</label>
+    <input id="phone" name="phone" type="tel" placeholder="+90 5XX XXX XX XX" />
+    <small class="error">Lütfen telefon numaranızı girin.</small>
+  </div>
+  <div class="field">
+    <label for="message">Mesaj</label>
+    <textarea id="message" name="message" placeholder="Projenizi kısaca anlatın"></textarea>
+    <small class="error">Lütfen mesajınızı en az 10 karakter olacak şekilde yazın.</small>
+  </div>
+  <button type="button" class="btn btn-primary" id="whatsappBtn">WhatsApp'tan Gönder</button>
+</div>
+
+<script>
+  document.getElementById("whatsappBtn").addEventListener("click", function () {
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (name.length < 3) {
+      alert("Lütfen ad soyad bilgisini girin.");
+      return;
+    }
+    if (message.length < 10) {
+      alert("Lütfen mesajınızı en az 10 karakter olacak şekilde yazın.");
+      return;
+    }
+
+    const text = `Merhaba, ben ${name}.\n📞 ${phone}\n\n${message}`;
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/905326697713?text=${encoded}`, "_blank");
+  });
+</script>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="logo">NOVA <span>YAPI</span></h3>
+          <p class="muted">Yüksek standartlı mimari ve inşaat projelerinde güvenilir çözüm ortağınız.</p>
+        </div>
+        <div>
+          <h4>Linkler</h4>
+          <ul class="footer-links">
+            <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+            <li><a href="#projeler">Projeler</a></li>
+            <li><a href="#hakkimizda">Hakkımızda</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hizmetler</h4>
+          <ul class="footer-links">
+            <li><a href="#hizmetler">Konut İnşaatı</a></li>
+            <li><a href="#hizmetler">Ticari Yapılar</a></li>
+            <li><a href="#hizmetler">Renovasyon</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sosyal</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/baysalinsaatyapi?igsh=c2xkMXo1ZDNvYnZ1">Instagram</a></li>
+
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">©️ 2026 BAYSAL İNŞAAT. Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+
+  <script>
+    const navbarWrap = document.getElementById("navbarWrap");
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuLinks = mobileMenu.querySelectorAll("a");
+
+    burgerBtn.addEventListener("click", () => {
+      const expanded = burgerBtn.getAttribute("aria-expanded") === "true";
+      burgerBtn.setAttribute("aria-expanded", String(!expanded));
+      mobileMenu.classList.toggle("open");
+    });
+
+    menuLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        burgerBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      navbarWrap.classList.toggle("scrolled", window.scrollY > 8);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+
+    document.querySelectorAll(".fade").forEach((el) => observer.observe(el));
+
+    const form = document.getElementById("contactForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
+    const successMessage = document.getElementById("successMessage");
+
+    function validateEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    }
+
+    function setError(input, hasError) {
+      const message = input.parentElement.querySelector(".error");
+      if (!message) return;
+      input.classList.toggle("input-error", hasError);
+      message.style.display = hasError ? "block" : "none";
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let isValid = true;
+
+      if (nameInput.value.trim().length < 3) {
+        isValid = false;
+        setError(nameInput, true);
+      } else {
+        setError(nameInput, false);
+      }
+
+      if (!validateEmail(emailInput.value.trim())) {
+        isValid = false;
+        setError(emailInput, true);
+      } else {
+        setError(emailInput, false);
+      }
+
+      if (messageInput.value.trim().length < 10) {
+        isValid = false;
+        setError(messageInput, true);
+      } else {
+        setError(messageInput, false);
+      }
+
+      if (!isValid) {
+        successMessage.style.display = "none";
+        return;
+      }
+
+      successMessage.style.display = "block";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
